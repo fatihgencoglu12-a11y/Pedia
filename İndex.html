@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="system">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mediapedia | Kurumsal Bilgi ve Medya Portalı</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. GELİŞMİŞ DEĞİŞKENLER & TEMA MOTORU (Kurumsal Renk Paleti)
+           ========================================================================== */
+        :root {
+            /* Tipografi */
+            --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            
+            /* Açık Tema (Light) */
+            --color-bg: #f8fafc;
+            --color-surface: #ffffff;
+            --color-surface-hover: #f1f5f9;
+            --color-border: #e2e8f0;
+            --color-text-main: #0f172a;
+            --color-text-muted: #64748b;
+            --color-primary: #0ea5e9;
+            --color-primary-hover: #0284c7;
+            --color-primary-light: #e0f2fe;
+            --color-success: #10b981;
+            --color-error: #ef4444;
+            --color-warning: #f59e0b;
+            
+            /* Efektler ve Gölgeler */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            
+            /* Boyutlar */
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 280px;
+        }
+
+        /* Koyu Tema (Dark) Geçişleri */
+        [data-theme="dark"] {
+            --color-bg: #0f172a;
+            --color-surface: #1e293b;
+            --color-surface-hover: #334155;
+            --color-border: #334155;
+            --color-text-main: #f8fafc;
+            --color-text-muted: #94a3b8;
+            --color-primary: #38bdf8;
+            --color-primary-hover: #7dd3fc;
+            --color-primary-light: #0c4a6e;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Sistem Teması Otomatik Algılama */
+        @media (prefers-color-scheme: dark) {
+            [data-theme="system"] {
+                --color-bg: #0f172a;
+                --color-surface: #1e293b;
+                --color-surface-hover: #334155;
+                --color-border: #334155;
+                --color-text-main: #f8fafc;
+                --color-text-muted: #94a3b8;
+                --color-primary: #38bdf8;
+                --color-primary-hover: #7dd3fc;
+                --color-primary-light: #0c4a6e;
+                --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+                --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        /* ==========================================================================
+           2. SIFIRLAMA VE TEMEL YAPI (RESET)
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-bg);
+            color: var(--color-text-main);
+            transition: background-color var(--transition-normal), color var(--transition-normal);
+            overflow-x: hidden;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Gelişmiş Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-text-muted);
+        }
+
+        /* ==========================================================================
+           3. SIDEBAR MENÜSÜ (SOL PANEL)
+           ========================================================================== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--color-surface);
+            border-right: 1px solid var(--color-border);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            transition: transform var(--transition-normal);
+        }
+
+        .brand {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .brand i {
+            font-size: 28px;
+            color: var(--color-primary);
+        }
+
+        .brand h2 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .menu-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .menu-header {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-text-muted);
+            padding: 16px 12px 8px 12px;
+            margin-top: 8px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            color: var(--color-text-muted);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            text-align: left;
+            transition: all var(--transition-fast);
+        }
+
+        .menu-item i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+            transition: transform var(--transition-fast);
+        }
+
+        .menu-item:hover {
+            background-color: var(--color-surface-hover);
+            color: var(--color-text-main);
+        }
+
+        .menu-item:hover i {
+            transform: scale(1.1);
+        }
+
+        .menu-item.active {
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+        }
+
+        /* ==========================================================================
+           4. ANA İÇERİK ALANI & TOPBAR
+           ========================================================================== */
+        .main-wrapper {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            height: 80px;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--color-bg);
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            gap: 20px;
+        }
+
+        /* Profesyonel Arama Kutusu */
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-muted);
+            font-size: 16px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 48px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            background-color: var(--color-surface);
+            color: var(--color-text-main);
+            font-family: var(--font-family);
+            font-size: 15px;
+            font-weight: 500;
+            outline: none;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px var(--color-primary-light);
+        }
+
+        /* Aksiyon Butonları */
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font-family);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-outline {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            color: var(--color-text-main);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-surface-hover);
+        }
+
+        /* Tema Menüsü */
+        .theme-dropdown {
+            position: relative;
+        }
+
+        .theme-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-float);
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all var(--transition-normal);
+        }
+
+        .theme-dropdown.open .theme-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .theme-option {
+            padding: 10px 16px;
+            border: none;
+            background: none;
+            color: var(--color-text-muted);
+            font-family: var(--font-family);
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            text-align: left;
+            transition: all var(--transition-fast);
+        }
+
+        .theme-option:hover {
+            background-color: var(--color-surface-hover);
+            color: var(--color-text-main);
+        }
+
+        .theme-option.active {
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+        }
+
+        /* ==========================================================================
+           5. İÇERİK IZGARASI & GÖRSELLİ KART TASARIMLARI
+           ========================================================================== */
+        .content-area {
+            padding: 0 40px 40px 40px;
+            flex: 1;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: var(--color-text-muted);
+            font-size: 16px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        /* Görselli Modern Kart */
+        .card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+            animation: slideUpFade 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-float);
+            border-color: var(--color-primary);
+        }
+
+        .card-image-wrapper {
+            width: 100%;
+            height: 180px;
+            position: relative;
+            background-color: var(--color-surface-hover);
+            overflow: hidden;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-badge {
+            align-self: flex-start;
+            padding: 6px 12px;
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            color: var(--color-text-main);
+        }
+
+        .card-excerpt {
+            font-size: 14px;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .card-footer {
+            border-top: 1px solid var(--color-border);
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .read-more {
+            color: var(--color-primary);
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap var(--transition-fast);
+        }
+
+        .card:hover .read-more {
+            gap: 10px;
+        }
+
+        /* Dinamik İskelet (Skeleton) Animasyonu - Görselli */
+        .skeleton {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 420px;
+        }
+
+        .skeleton-img {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(90deg, var(--color-surface-hover) 25%, var(--color-border) 50%, var(--color-surface-hover) 75%);
+            background-size: 200% 100%;
+            animation: skeletonLoading 1.5s infinite;
+        }
+
+        .skeleton-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .skeleton-line {
+            height: 16px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--color-surface-hover) 25%, var(--color-border) 50%, var(--color-surface-hover) 75%);
+            background-size: 200% 100%;
+            animation: skeletonLoading 1.5s infinite;
+        }
+
+        /* Sonsuz Kaydırma Spinner */
+        .loader-container {
+            width: 100%;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--color-border);
+            border-top-color: var(--color-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* ==========================================================================
+           6. TOAST BİLDİRİM SİSTEMİ (Alert'in Profesyonel Hali)
+           ========================================================================== */
+        .toast-wrapper {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 9999;
+        }
+
+        .toast {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-left: 5px solid var(--color-primary);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            box-shadow: var(--shadow-float);
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            min-width: 300px;
+            max-width: 400px;
+            animation: toastSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .toast.closing {
+            animation: toastSlideOut 0.3s ease forwards;
+        }
+
+        .toast-icon {
+            font-size: 22px;
+            margin-top: 2px;
+        }
+
+        .toast.success { border-left-color: var(--color-success); }
+        .toast.success .toast-icon { color: var(--color-success); }
+        .toast.error { border-left-color: var(--color-error); }
+        .toast.error .toast-icon { color: var(--color-error); }
+        .toast.warning { border-left-color: var(--color-warning); }
+        .toast.warning .toast-icon { color: var(--color-warning); }
+        .toast.info { border-left-color: var(--color-primary); }
+        .toast.info .toast-icon { color: var(--color-primary); }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 4px;
+            color: var(--color-text-main);
+        }
+
+        .toast-msg {
+            font-size: 13.5px;
+            color: var(--color-text-muted);
+            line-height: 1.4;
+        }
+
+/* ==========================================================================
+           7. ANİMASYONLAR (Keyframes)
+           ========================================================================== */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes skeletonLoading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes toastSlideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes toastSlideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* ==========================================================================
+           8. MOBİL UYUMLULUK (Responsive Design)
+           ========================================================================== */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--color-text-main);
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); box-shadow: var(--shadow-float); }
+            .main-wrapper { margin-left: 0; }
+            .mobile-toggle { display: block; }
+            .topbar { padding: 0 20px; }
+            .content-area { padding: 0 20px 20px 20px; }
+        }
+        @media (max-width: 600px) {
+            .search-box { display: none; /* Mobilde arama alanı özel butona bağlanabilir */ }
+            .grid-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-layer-group"></i>
+            <h2>Mediapedia</h2>
+        </div>
+        <div class="menu-container">
+            <div class="menu-header">Gündem & Haber</div>
+            <button class="menu-item active" data-category="gunun-haberleri" data-query="Dünya_gündemi">
+                <i class="fa-solid fa-clock"></i> Günün Haberleri
+            </button>
+            <button class="menu-item" data-category="haftanin-haberleri" data-query="Güncel_olaylar">
+                <i class="fa-solid fa-calendar-week"></i> Haftanın Haberleri
+            </button>
+            <button class="menu-item" data-category="ayin-haberleri" data-query="Haberler">
+                <i class="fa-solid fa-calendar-days"></i> Ayın Haberleri
+            </button>
+            <button class="menu-item" data-category="yilin-haberleri" data-query="Yılın_olayları">
+                <i class="fa-solid fa-calendar"></i> Yılın Haberleri
+            </button>
+            <button class="menu-item" data-category="en-populer-haberler" data-query="Popüler_kültür">
+                <i class="fa-solid fa-fire"></i> En Popüler Haberler
+            </button>
+            <button class="menu-item" data-category="en-populer-turkiye" data-query="Türkiye">
+                <i class="fa-solid fa-flag"></i> Türkiye Gündemi
+            </button>
+            <button class="menu-item" data-category="en-yeni-haberler" data-query="Teknoloji_haberleri">
+                <i class="fa-solid fa-bolt"></i> En Yeni Haberler
+            </button>
+
+            <div class="menu-header">Ansiklopedi</div>
+            <button class="menu-item" data-category="en-iyi-bilgiler" data-query="Bilim">
+                <i class="fa-solid fa-award"></i> En İyi Bilgiler
+            </button>
+            <button class="menu-item" data-category="en-populer-bilgiler" data-query="Coğrafya">
+                <i class="fa-solid fa-star"></i> Popüler Bilgiler
+            </button>
+
+            <div class="menu-header">Eğlence Köşeleri</div>
+            <button class="menu-item" data-category="oyun-kosesi" data-query="Video_oyunları">
+                <i class="fa-solid fa-gamepad"></i> Oyun Köşesi
+            </button>
+            <button class="menu-item" data-category="bilgi-kosesi" data-query="Uzay">
+                <i class="fa-solid fa-lightbulb"></i> Bilgi Köşesi
+            </button>
+            <button class="menu-item" data-category="dizi-kosesi" data-query="Televizyon_dizileri">
+                <i class="fa-solid fa-tv"></i> Dizi Köşesi
+            </button>
+            <button class="menu-item" data-category="film-kosesi" data-query="Sinema">
+                <i class="fa-solid fa-film"></i> Film Köşesi
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-wrapper">
+        
+        <header class="topbar">
+            <button class="mobile-toggle" id="mobileToggle"><i class="fa-solid fa-bars"></i></button>
+            
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" class="search-input" placeholder="Mediapedia'da görsel içerik ara...">
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" id="refreshBtn">
+                    <i class="fa-solid fa-rotate-right"></i> Yenile
+                </button>
+                
+                <div class="theme-dropdown" id="themeDropdown">
+                    <button class="btn btn-outline" id="themeBtn">
+                        <i class="fa-solid fa-palette"></i> Tema
+                    </button>
+                    <div class="theme-menu">
+                        <button class="theme-option" data-theme-val="light"><i class="fa-solid fa-sun"></i> Açık Mod</button>
+                        <button class="theme-option" data-theme-val="dark"><i class="fa-solid fa-moon"></i> Koyu Mod</button>
+                        <button class="theme-option active" data-theme-val="system"><i class="fa-solid fa-desktop"></i> Sistem</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="content-area">
+            <div class="page-header">
+                <h1 id="pageTitle">Günün Haberleri</h1>
+                <p id="pageDesc">Dünya genelindeki en son gelişmeler ve görselli özetler.</p>
+            </div>
+
+            <div class="grid-layout" id="contentGrid">
+                </div>
+
+            <div class="loader-container" id="infiniteScrollTrigger">
+                <div class="spinner"></div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast-wrapper" id="toastContainer"></div>
+
+    <script>
+        /**
+         * State Yönetimi
+         */
+        const AppState = {
+            categoryName: 'Günün Haberleri',
+            searchQuery: 'Dünya_gündemi', 
+            isSearching: false,
+            offset: 0,
+            limit: 12, // Her kaydırmada yüklenecek kart sayısı
+            isLoading: false,
+            hasMore: true
+        };
+
+        /**
+         * Toast Bildirim Sistemi (Alert Yerine Geçer)
+         */
+        const Toast = {
+            container: document.getElementById('toastContainer'),
+            show(title, message, type = 'info') {
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                
+                let icon = 'fa-info-circle';
+                if(type === 'success') icon = 'fa-check-circle';
+                if(type === 'warning') icon = 'fa-exclamation-triangle';
+                if(type === 'error') icon = 'fa-circle-xmark';
+
+                toast.innerHTML = `
+                    <i class="fa-solid ${icon} toast-icon"></i>
+                    <div class="toast-content">
+                        <div class="toast-title">${title}</div>
+                        <div class="toast-msg">${message}</div>
+                    </div>
+                `;
+
+                this.container.appendChild(toast);
+
+                // 4 saniye sonra otomatik kapanma animasyonu
+                setTimeout(() => {
+                    toast.classList.add('closing');
+                    toast.addEventListener('animationend', () => toast.remove());
+                }, 4000);
+            }
+        };
+
+        /**
+         * Tema Yönetimi
+         */
+        const ThemeManager = {
+            init() {
+                const savedTheme = localStorage.getItem('theme') || 'system';
+                this.applyTheme(savedTheme);
+                this.setupListeners();
+            },
+            applyTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('theme', theme);
+                
+                document.querySelectorAll('.theme-option').forEach(opt => {
+                    opt.classList.toggle('active', opt.dataset.themeVal === theme);
+                });
+            },
+            setupListeners() {
+                const dropdown = document.getElementById('themeDropdown');
+                const btn = document.getElementById('themeBtn');
+
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    dropdown.classList.toggle('open');
+                });
+
+                document.addEventListener('click', () => dropdown.classList.remove('open'));
+
+                document.querySelectorAll('.theme-option').forEach(opt => {
+                    opt.addEventListener('click', (e) => {
+                        const theme = e.currentTarget.dataset.themeVal;
+                        this.applyTheme(theme);
+                        Toast.show("Tema Değiştirildi", `Arayüz başarıyla "${theme}" moduna geçirildi.`, "success");
+                    });
+                });
+            }
+        };
+
+        /**
+         * Görsel Yer Tutucu (Placeholder) Üretici
+         * Eğer API'den görsel gelmezse, kırık link yerine bu dinamik SVG gösterilir.
+         */
+        const generatePlaceholder = (title) => {
+            const initial = title.charAt(0).toUpperCase();
+            // Kurumsal mavi tonlarında degrade arka plan
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+                    <defs>
+                        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#0284c7;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#0ea5e9;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="300" fill="url(#grad)" />
+                    <text x="50%" y="50%" font-family="Inter, sans-serif" font-size="100" font-weight="bold" fill="rgba(255,255,255,0.4)" text-anchor="middle" dominant-baseline="central">${initial}</text>
+                    <text x="50%" y="75%" font-family="Inter, sans-serif" font-size="20" font-weight="500" fill="rgba(255,255,255,0.7)" text-anchor="middle">Haberin Görseli Yoktur</text>
+                </svg>
+            `;
+            return `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svg)))}`;
+        };
+
+        /**
+         * Wikipedia Data Servisi (Görselleri ve Metinleri Birlikte Çeker)
+         */
+        const DataService = {
+            async fetchContents() {
+                // Görselleri getiren kritik 'generator=search' API sorgusu
+                const api = `https://tr.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(AppState.searchQuery)}&gsrlimit=${AppState.limit}&gsroffset=${AppState.offset}&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=600&exchars=160&exintro=1&explaintext=1&format=json&origin=*`;
+                
+                try {
+                    const response = await fetch(api);
+                    const data = await response.json();
+
+                    if (!data.query || !data.query.pages) {
+                        return [];
+                    }
+
+                    // Wikipedia bu sorguda veriyi Object olarak döndürür, sıralamayı bozmamak için array'e çevirip index'e göre sıralıyoruz
+                    const pagesArray = Object.values(data.query.pages);
+                    pagesArray.sort((a, b) => a.index - b.index);
+
+                    return pagesArray.map(page => ({
+                        id: page.pageid,
+                        title: page.title,
+                        extract: page.extract || 'Bu konu hakkında detaylı bir özet metni bulunmuyor.',
+                        // Eğer thumbnail varsa onu al, yoksa yer tutucu üret
+                        image: page.thumbnail ? page.thumbnail.source : generatePlaceholder(page.title)
+                    }));
+
+                } catch (error) {
+                    console.error("API Hatası:", error);
+                    Toast.show("Bağlantı Hatası", "Veriler sunucudan çekilemedi.", "error");
+                    return [];
+                }
+            }
+        };
+
+        /**
+         * Arayüz (UI) Çizim Kontrolcüsü
+         */
+        const UI = {
+            grid: document.getElementById('contentGrid'),
+            
+            renderSkeletons(count = 6) {
+                let html = '';
+                for(let i=0; i<count; i++){
+                    html += `
+                    <div class="skeleton">
+                        <div class="skeleton-img"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-line" style="width: 80%; height: 24px;"></div>
+                            <div class="skeleton-line" style="width: 100%;"></div>
+                            <div class="skeleton-line" style="width: 90%;"></div>
+                            <div class="skeleton-line" style="width: 40%; margin-top: 10px;"></div>
+                        </div>
+                    </div>`;
+                }
+                if(AppState.offset === 0) this.grid.innerHTML = html;
+                else this.grid.insertAdjacentHTML('beforeend', html);
+            },
+
+            removeSkeletons() {
+                const skels = this.grid.querySelectorAll('.skeleton');
+                skels.forEach(s => s.remove());
+            },
+
+            renderCards(data) {
+                this.removeSkeletons();
+
+                if (data.length === 0 && AppState.offset === 0) {
+                    this.grid.innerHTML = `
+                        <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: var(--color-text-muted);">
+                            <i class="fa-solid fa-box-open" style="font-size: 48px; margin-bottom: 20px;"></i>
+                            <h2>İçerik Bulunamadı</h2>
+                            <p>Arama kriterlerinize uygun görselli makale eşleşmedi.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                data.forEach((item, index) => {
+                    const delay = index * 0.05; // Kartların sırayla gelme animasyonu
+                    const cardHTML = `
+                        <article class="card" style="animation-delay: ${delay}s" onclick="window.open('https://tr.wikipedia.org/?curid=${item.id}', '_blank')">
+                            <div class="card-image-wrapper">
+                                <img src="${item.image}" alt="${item.title}" class="card-image" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <div class="card-badge">${AppState.categoryName}</div>
+                                <h3 class="card-title">${item.title}</h3>
+                                <p class="card-excerpt">${item.extract}</p>
+                                <div class="card-footer">
+                                    <div class="read-more">Makaleyi Oku <i class="fa-solid fa-arrow-right"></i></div>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                    this.grid.insertAdjacentHTML('beforeend', cardHTML);
+                });
+            },
+
+            async loadData(reset = false) {
+                if (AppState.isLoading || !AppState.hasMore) return;
+                AppState.isLoading = true;
+
+                if (reset) {
+                    AppState.offset = 0;
+                    AppState.hasMore = true;
+                    this.grid.innerHTML = '';
+                    document.getElementById('infiniteScrollTrigger').style.display = 'flex';
+                }
+
+                this.renderSkeletons(6);
+
+                const data = await DataService.fetchContents();
+                
+                if (data.length < AppState.limit) {
+                    AppState.hasMore = false;
+                    document.getElementById('infiniteScrollTrigger').style.display = 'none';
+                    if (AppState.offset > 0 && data.length === 0) {
+                        Toast.show("Liste Sonu", "Tüm içerikleri görüntülediniz.", "info");
+                    }
+                }
+
+                this.renderCards(data);
+                
+                AppState.offset += AppState.limit;
+                AppState.isLoading = false;
+            }
+        };
+
+        /**
+         * Olay Dinleyicileri (Event Listeners) ve Başlangıç
+         */
+        const AppController = {
+            init() {
+                ThemeManager.init();
+                this.bindEvents();
+                this.setupInfiniteScroll();
+                
+                // İlk yükleme
+                UI.loadData(true);
+                Toast.show("Sistem Hazır", "Bağlantı Başarılı", "success");
+            },
+
+            bindEvents() {
+                // Kategori Menüsü Tıklamaları
+                document.querySelectorAll('.menu-item').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        // Aktif sınıfı güncelle
+                        document.querySelectorAll('.menu-item').forEach(b => b.classList.remove('active'));
+                        e.currentTarget.classList.add('active');
+
+                        // Verileri güncelle
+                        AppState.categoryName = e.currentTarget.innerText.trim();
+                        AppState.searchQuery = e.currentTarget.dataset.query;
+                        AppState.isSearching = false;
+                        document.getElementById('searchInput').value = '';
+
+                        // Başlıkları güncelle
+                        document.getElementById('pageTitle').innerText = AppState.categoryName;
+                        document.getElementById('pageDesc').innerText = `${AppState.categoryName} havuzundaki görselli içerikler listeleniyor.`;
+
+                        // Mobil menüyü kapat
+                        document.getElementById('sidebar').classList.remove('active');
+
+                        Toast.show("Kategori Yüklleniyor", AppState.categoryName, "info");
+                        UI.loadData(true);
+                    });
+                });
+
+// Arama Kutusu (Debounce ile)
+                let timeout = null;
+                document.getElementById('searchInput').addEventListener('input', (e) => {
+                    clearTimeout(timeout);
+                    const val = e.target.value.trim();
+                    
+                    timeout = setTimeout(() => {
+                        if(val.length > 2) {
+                            AppState.searchQuery = val;
+                            AppState.categoryName = "Arama Sonucu";
+                            document.getElementById('pageTitle').innerText = `"${val}"`;
+                            document.getElementById('pageDesc').innerText = "Gelişmiş görsel arama sonuçları listeleniyor.";
+                            Toast.show("Arama Yapılıyor", `"${val}" sorgusu çalıştırıldı.`, "info");
+                            UI.loadData(true);
+                        }
+                    }, 600); // Kullanıcı yazmayı bitirdikten 600ms sonra arar
+                });
+
+                // Yenile Butonu
+                document.getElementById('refreshBtn').addEventListener('click', () => {
+                    Toast.show("Güncelleniyor", "Sayfa verileri sunucudan tekrar çekiliyor.", "warning");
+                    UI.loadData(true);
+                });
+
+                // Mobil Menü Toggle
+                document.getElementById('mobileToggle').addEventListener('click', () => {
+                    document.getElementById('sidebar').classList.toggle('active');
+                });
+            },
+
+            // Site yenilenmeden (Infinite Scroll) yeni veri yükleme motoru
+            setupInfiniteScroll() {
+                const trigger = document.getElementById('infiniteScrollTrigger');
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting && !AppState.isLoading && AppState.hasMore) {
+                        UI.loadData(false);
+                    }
+                }, { threshold: 0.1 });
+
+                observer.observe(trigger);
+            }
+        };
+
+        // Uygulamayı Başlat
+        document.addEventListener('DOMContentLoaded', () => {
+            AppController.init();
+        });
+    </script>
+</body>
+</html>
